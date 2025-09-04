@@ -1,6 +1,5 @@
 package-lock.json
 package.json
-shorturls.js
 node_modules/.package-lock.json
 node_modules/.bin/nodemon
 node_modules/.bin/nodemon.cmd
