@@ -19,8 +19,12 @@ const schema = new mongoose.Schema({
 });
 
 const UrlModel = mongoose.model("Url", schema);
-
-app.post("/", async (req, res) => {
+app.use(express.json());
+function middle(req,res,next){
+    
+}
+app.use()
+app.post("/shorturls", async (req, res) => {
   try {
     const { url, shortcode, validity } = req.body;
 
@@ -47,7 +51,7 @@ app.post("/", async (req, res) => {
   }
 });
 
-app.get("/:code", async (req, res) => {
+app.get("/shorturls/:code", async (req, res) => {
   try {
     const { code } = req.params;
 
@@ -61,7 +65,7 @@ app.get("/:code", async (req, res) => {
       return res.status(410).json({ error: "Link expired" });
     }
 
-    res.json({ url: entry.url });
+    res.json({ url: entry.url,logId:"3aa86397-db1f-4e87-b16f-e999cf34801a" });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
